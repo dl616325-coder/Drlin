@@ -81,7 +81,7 @@
       box-shadow: 0 3px 12px rgba(46, 34, 25, 0.16);
     }
 
-    /* 第一層：動態跑馬燈公告（暖金色底 + 藍色字體） */
+     /* 第一層：動態跑馬燈公告（暖金色底 + 藍色字體） */
     .marquee-bar {
       background: linear-gradient(90deg, #c98a3b, #e2ab55, #c98a3b);
       color: #083366;
@@ -94,10 +94,23 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
+    /* 第二行跑馬燈（青瓷綠底 + 象牙白字體，與第一行區隔） */
+    .marquee-bar.second-line {
+      background: linear-gradient(90deg, #1e4d3b, #2b6a52, #1e4d3b);
+      color: #fdfbf7;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
     .marquee-content {
       display: inline-block;
       padding-left: 100%;
       animation: marqueeScroll 24s linear infinite;
+    }
+
+    /* 第二行速度稍微錯開為 21 秒，視覺更自然不齊步 */
+    .marquee-bar.second-line .marquee-content {
+      animation-duration: 21s;
     }
 
     .marquee-bar:hover .marquee-content {
@@ -474,14 +487,28 @@
   <div class="bg-mural" aria-hidden="true"></div>
   <div class="bg-overlay" aria-hidden="true"></div>
 
-  <!-- 頂部雙層公告欄 -->
+  <!-- 頂部三層公告欄 -->
   <div class="announcement-wrapper">
-    <!-- 第一層：金色底 + 藍色字跑馬燈 -->
+    <!-- 第一層（第一行跑馬燈）：金色底 + 藍色字跑馬燈 -->
     <div class="marquee-bar" aria-label="即時跑馬燈公告">
       <div class="marquee-content">
         【診所休診公告】行憲紀念日 12/25（星期五）－12/27（星期日）休診 3 天；116 年元旦 1/1（星期五）－1/3（星期日）休診 3 天，敬請留意看診時間，祝您身心安康！
       </div>
     </div>
+
+    <!-- 第二層（第二行跑馬燈）：青瓷綠底 + 象牙白字跑馬燈 -->
+    <div class="marquee-bar second-line" aria-label="特色療程預約公告">
+      <div class="marquee-content">
+        【節氣養生公告】冬季三九貼開放預約中：12/28（一）－01/29（五），歡迎來電 02-2562-6033 洽詢預約！
+      </div>
+    </div>
+
+    <!-- 第三層：靜態常駐公告 -->
+    <div class="static-notice-bar" role="region" aria-label="診所看診時間異動常駐公告">
+      <span class="badge">診所看診時間異動</span>
+      自 <strong class="highlight">116 年 3 月 1 日</strong>起，星期六看診時間調整為 <strong class="highlight">上午 09:30－13:00 正常看診</strong>，下午休診，敬請留意。
+    </div>
+  </div>
 
     <!-- 第二層：靜態常駐公告 -->
     <div class="static-notice-bar" role="region" aria-label="診所看診時間異動常駐公告">
